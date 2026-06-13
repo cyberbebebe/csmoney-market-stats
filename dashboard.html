@@ -1,304 +1,379 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CSMoney Market Stats</title>
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <title>CSMoney Market Stats</title>
-  <!-- Modern Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css" />
-</head>
+  <body>
+    <!-- Background Glow Orbs -->
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
 
-<body>
-  <!-- Background Glow Orbs -->
-  <div class="bg-orb bg-orb-1"></div>
-  <div class="bg-orb bg-orb-2"></div>
-  <div class="bg-orb bg-orb-3"></div>
-
-  <div class="app-container">
-    <!-- Sidebar Control Panel -->
-    <aside class="sidebar glass-panel">
-      <div class="sidebar-header">
-        <div class="logo-area">
-          <h1>CSMoney Market Stats</h1>
+    <div class="app-container">
+      <!-- Sidebar Control Panel -->
+      <aside class="sidebar glass-panel">
+        <div class="sidebar-header">
+          <div class="logo-area">
+            <h1>CSMoney Market Stats</h1>
+          </div>
         </div>
-        <span class="version-tag">v1.0.0</span>
-      </div>
 
-      <hr class="divider" />
+        <hr class="divider" />
 
-      <!-- Session Status -->
-      <div class="sidebar-section session-status-section">
-        <div id="session-card" class="session-status-row status-checking">
-          <span class="session-title">Session status</span>
-          <span class="session-status-indicator">
-            <span id="session-status-dot" class="status-dot-lamp"></span>
-            <span id="session-status-text">Checking...</span>
-          </span>
-          <button id="btn-check-session" class="icon-refresh-btn" title="Refresh Session">
-            <span class="spinner">↻</span>
+        <!-- Session Status -->
+        <div class="sidebar-section session-status-section">
+          <div id="session-card" class="session-status-row status-checking">
+            <span class="session-title">Session status</span>
+            <span class="session-status-indicator">
+              <span id="session-status-dot" class="status-dot-lamp"></span>
+              <span id="session-status-text">Checking...</span>
+            </span>
+            <button
+              id="btn-check-session"
+              class="icon-refresh-btn"
+              title="Refresh Session"
+            >
+              <span class="spinner">↻</span>
+            </button>
+          </div>
+          <a
+            id="btn-login-redirect"
+            href="https://cs.money/market/buy/"
+            target="_blank"
+            class="login-link-btn hidden"
+          >
+            🔑 Login to CS.Money
+          </a>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Date Controls & Sync -->
+        <div class="sidebar-section">
+          <h2>Filter & Actions</h2>
+
+          <div class="input-group">
+            <label for="start-month">Period Start</label>
+            <input type="month" id="start-month" class="glass-input" />
+          </div>
+
+          <div class="input-group">
+            <label for="end-month">Period End</label>
+            <input type="month" id="end-month" class="glass-input" />
+          </div>
+
+          <button
+            id="btn-sync"
+            class="btn-primary full-width sync-btn"
+            disabled
+          >
+            Fetch history
           </button>
-        </div>
-        <a id="btn-login-redirect" href="https://cs.money/market/buy/" target="_blank" class="login-link-btn hidden">
-          🔑 Login to CS.Money
-        </a>
-      </div>
 
-      <hr class="divider" />
-
-      <!-- Date Controls & Sync -->
-      <div class="sidebar-section">
-        <h2>Filter & Actions</h2>
-
-        <div class="input-group">
-          <label for="start-month">Period Start</label>
-          <input type="month" id="start-month" class="glass-input" />
-        </div>
-
-        <div class="input-group">
-          <label for="end-month">Period End</label>
-          <input type="month" id="end-month" class="glass-input" />
-        </div>
-
-        <button id="btn-sync" class="btn-primary full-width sync-btn" disabled>
-          Fetch history
-        </button>
-
-        <!-- Progress Widget -->
-        <div id="progress-container" class="progress-container hidden">
-          <div class="progress-bar-container">
-            <div id="progress-fill" class="progress-bar-fill"></div>
-          </div>
-          <div id="progress-text" class="progress-status-text">Ready</div>
-        </div>
-
-        <!-- Filter Toggles -->
-        <div class="options-container">
-          <label class="compact-toggle">
-            <span>Ignore Bot Accepted Buys</span>
-            <div class="toggle-switch">
-              <input type="checkbox" id="chk-ignore-accepted-bots" />
-              <div class="slider"></div>
+          <!-- Progress Widget -->
+          <div id="progress-container" class="progress-container hidden">
+            <div class="progress-bar-container">
+              <div id="progress-fill" class="progress-bar-fill"></div>
             </div>
-          </label>
-          <label class="compact-toggle">
-            <span>Ignore Bot Declined Buys</span>
-            <div class="toggle-switch">
-              <input type="checkbox" id="chk-ignore-declined-bots" />
-              <div class="slider"></div>
-            </div>
-          </label>
-          <label class="compact-toggle">
-            <span>Use this toggles only for deals count reference.</span>
-          </label>
-        </div>
-      </div>
-
-      <hr class="divider" />
-
-      <div class="sidebar-footer">
-        <label class="compact-toggle">
-          <span>CSMoney's Links:</span>
-        </label>
-        <a href="https://cs.money/market/buy/" target="_blank">CSMoney Market ↗</a>
-        <a href="https://cs.money/csgo/trade/" target="_blank">CSMoney Trade ↗</a>
-        <a href="https://cs.money/tos/" target="_blank">CSMoney's ToS ↗</a>
-      </div>
-    </aside>
-
-    <!-- Main Statistics Area -->
-    <main class="main-content">
-      <!-- Top bar with overall info -->
-      <header class="content-header">
-        <div class="header-text">
-          <h2>Market Performance Overview</h2>
-          <p id="filter-date-summary">Showing stats for selected range</p>
-        </div>
-
-        <div id="cache-indicator" class="cache-badge hidden" title="Data is loaded from cache. Sync to update.">
-          💾 Cached Data
-        </div>
-      </header>
-
-      <!-- Stats Grid -->
-      <section class="stats-grid">
-        <!-- Accepted Card -->
-        <div class="stat-card card-accepted glass-panel">
-          <div class="card-glow"></div>
-          <div class="card-header">
-            <span class="pill-label pill-accepted">Accepted Buys</span>
-            <span class="card-icon">📥</span>
+            <div id="progress-text" class="progress-status-text">Ready</div>
           </div>
-          <div class="card-body">
-            <h3 id="stat-accepted-value" class="stat-main">$0.00</h3>
-            <div class="stat-subtitle-row">
-              <span class="highlight"><span id="stat-accepted-skins">0</span> skins</span> / <span
-                id="stat-accepted-txs">0</span> txs
-              <span class="stat-bullet">•</span>
-              <span>Avg: <span id="stat-accepted-avg" class="highlight">$0.00</span></span>
-            </div>
+
+          <!-- Filter Toggles -->
+          <div class="options-container">
+            <label class="compact-toggle">
+              <span>Ignore Bot Accepted Buys</span>
+              <div class="toggle-switch">
+                <input type="checkbox" id="chk-ignore-accepted-bots" />
+                <div class="slider"></div>
+              </div>
+            </label>
+            <label class="compact-toggle">
+              <span>Ignore Bot Declined Buys</span>
+              <div class="toggle-switch">
+                <input type="checkbox" id="chk-ignore-declined-bots" />
+                <div class="slider"></div>
+              </div>
+            </label>
+            <label class="compact-toggle">
+              <span>Use this toggles only for deals count reference.</span>
+            </label>
           </div>
-          <div class="card-max-deal">
-            <div class="max-deal-header">
-              <span class="sub-label">🏆 Highest Price Deal</span>
-              <div class="max-deal-meta">
-                <span id="stat-accepted-max" class="max-val">$0.00</span>
-                <span class="max-date-sep">|</span>
-                <span id="stat-accepted-max-date" class="max-date">—</span>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="sidebar-footer">
+          <label class="compact-toggle">
+            <span>CSMoney's Links:</span>
+          </label>
+          <a href="https://cs.money/market/buy/" target="_blank"
+            >CSMoney Market ↗</a
+          >
+          <a href="https://cs.money/csgo/trade/" target="_blank"
+            >CSMoney Trade ↗</a
+          >
+          <a href="https://cs.money/tos/" target="_blank">CSMoney's ToS ↗</a>
+        </div>
+      </aside>
+
+      <!-- Main Statistics Area -->
+      <main class="main-content">
+        <!-- Top bar with overall info -->
+        <header class="content-header">
+          <div class="header-text">
+            <h2>Market Performance Overview</h2>
+            <p id="filter-date-summary">Showing stats for selected range</p>
+          </div>
+
+          <div
+            id="cache-indicator"
+            class="cache-badge hidden"
+            title="Data is loaded from cache. Sync to update."
+          >
+            💾 Cached Data
+          </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <section class="stats-grid">
+          <!-- Accepted Card -->
+          <div class="stat-card card-accepted glass-panel">
+            <div class="card-glow"></div>
+            <div class="card-header">
+              <span class="pill-label pill-accepted">Accepted Buys</span>
+              <span class="card-icon">📥</span>
+            </div>
+            <div class="card-body">
+              <h3 id="stat-accepted-value" class="stat-main">$0.00</h3>
+              <div class="stat-subtitle-row">
+                <span class="highlight"
+                  ><span id="stat-accepted-skins">0</span> skins</span
+                >
+                / <span id="stat-accepted-txs">0</span> txs
+                <span class="stat-bullet">•</span>
+                <span
+                  >Avg:
+                  <span id="stat-accepted-avg" class="highlight"
+                    >$0.00</span
+                  ></span
+                >
               </div>
             </div>
-            <span id="stat-accepted-max-name" class="max-name-lbl">No skins</span>
-          </div>
-          <div class="category-breakdown">
-            <div class="cat-row">
-              <span class="cat-label">🤖 CSMoney Bot</span>
-              <span id="stat-accepted-cat-bot" class="cat-val">0 (0.0%)</span>
+            <div class="card-max-deal">
+              <div class="max-deal-header">
+                <span class="sub-label">🏆 Highest Price Deal</span>
+                <div class="max-deal-meta">
+                  <span id="stat-accepted-max" class="max-val">$0.00</span>
+                  <span class="max-date-sep">|</span>
+                  <span id="stat-accepted-max-date" class="max-date">—</span>
+                </div>
+              </div>
+              <span id="stat-accepted-max-name" class="max-name-lbl"
+                >No skins</span
+              >
             </div>
-            <div class="cat-row">
-              <span class="cat-label">⚡ 15m Seller</span>
-              <span id="stat-accepted-cat-fast" class="cat-val">0 (0.0%)</span>
-            </div>
-            <div class="cat-row">
-              <span class="cat-label">👤 Regular Player</span>
-              <span id="stat-accepted-cat-player" class="cat-val">0 (0.0%)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sold Card -->
-        <div class="stat-card card-sold glass-panel">
-          <div class="card-glow"></div>
-          <div class="card-header">
-            <span class="pill-label pill-sold">Sold Sells</span>
-            <span class="card-icon">📤</span>
-          </div>
-          <div class="card-body">
-            <h3 id="stat-sold-value" class="stat-main">$0.00</h3>
-            <div class="stat-subtitle-row">
-              <span class="highlight"><span id="stat-sold-skins">0</span> skins</span> / <span
-                id="stat-sold-txs">0</span> txs
-              <span class="stat-bullet">•</span>
-              <span>Avg: <span id="stat-sold-avg" class="highlight">$0.00</span></span>
-            </div>
-          </div>
-          <div class="card-max-deal">
-            <div class="max-deal-header">
-              <span class="sub-label">🏆 Highest Price Deal</span>
-              <div class="max-deal-meta">
-                <span id="stat-sold-max" class="max-val">$0.00</span>
-                <span class="max-date-sep">|</span>
-                <span id="stat-sold-max-date" class="max-date">—</span>
+            <div class="category-breakdown">
+              <div class="cat-row">
+                <span class="cat-label">🤖 CSMoney Bot</span>
+                <span id="stat-accepted-cat-bot" class="cat-val">0 (0.0%)</span>
+              </div>
+              <div class="cat-row">
+                <span class="cat-label">⚡ 15m Seller</span>
+                <span id="stat-accepted-cat-fast" class="cat-val"
+                  >0 (0.0%)</span
+                >
+              </div>
+              <div class="cat-row">
+                <span class="cat-label">👤 Regular Player</span>
+                <span id="stat-accepted-cat-player" class="cat-val"
+                  >0 (0.0%)</span
+                >
               </div>
             </div>
-            <span id="stat-sold-max-name" class="max-name-lbl">No skins</span>
           </div>
-          <div class="category-breakdown">
-            <div class="cat-row">
-              <span class="cat-label">🏪 Market Sells</span>
-              <span id="stat-sold-cat-market" class="cat-val">0 (0.0%)</span>
-            </div>
-            <div class="cat-row">
-              <span class="cat-label">⚡ Instant Sells</span>
-              <span id="stat-sold-cat-instant" class="cat-val">0 (0.0%)</span>
-            </div>
-            <div class="cat-row">
-              <span class="cat-label">🛡️ Protected Holds</span>
-              <span id="stat-sold-cat-protected" class="cat-val">0 (0.0%)</span>
-            </div>
-          </div>
-        </div>
 
-        <!-- Declined Card -->
-        <div class="stat-card card-declined glass-panel">
-          <div class="card-glow"></div>
-          <div class="card-header">
-            <span class="pill-label pill-declined">Declined Buys</span>
-            <span class="card-icon">❌</span>
-          </div>
-          <div class="card-body">
-            <h3 id="stat-declined-value" class="stat-main">$0.00</h3>
-            <div class="stat-subtitle-row">
-              <span class="highlight"><span id="stat-declined-skins">0</span> skins</span> (<span
-                id="stat-declined-pct">0.00%</span>) / <span id="stat-declined-txs">0</span> txs
-              <span class="stat-bullet">•</span>
-              <span>Avg: <span id="stat-declined-avg" class="highlight">$0.00</span></span>
+          <!-- Sold Card -->
+          <div class="stat-card card-sold glass-panel">
+            <div class="card-glow"></div>
+            <div class="card-header">
+              <span class="pill-label pill-sold">Sold Sells</span>
+              <span class="card-icon">📤</span>
             </div>
-          </div>
-          <div class="card-max-deal">
-            <div class="max-deal-header">
-              <span class="sub-label">🏆 Highest Price Deal</span>
-              <div class="max-deal-meta">
-                <span id="stat-declined-max" class="max-val">$0.00</span>
-                <span class="max-date-sep">|</span>
-                <span id="stat-declined-max-date" class="max-date">—</span>
+            <div class="card-body">
+              <h3 id="stat-sold-value" class="stat-main">$0.00</h3>
+              <div class="stat-subtitle-row">
+                <span class="highlight"
+                  ><span id="stat-sold-skins">0</span> skins</span
+                >
+                / <span id="stat-sold-txs">0</span> txs
+                <span class="stat-bullet">•</span>
+                <span
+                  >Avg:
+                  <span id="stat-sold-avg" class="highlight">$0.00</span></span
+                >
               </div>
             </div>
-            <span id="stat-declined-max-name" class="max-name-lbl">No skins</span>
-          </div>
-          <div class="category-breakdown">
-            <div class="cat-row">
-              <span class="cat-label">🤖 CSMoney Bot</span>
-              <span id="stat-declined-cat-bot" class="cat-val">0 (0.0%)</span>
+            <div class="card-max-deal">
+              <div class="max-deal-header">
+                <span class="sub-label">🏆 Highest Price Deal</span>
+                <div class="max-deal-meta">
+                  <span id="stat-sold-max" class="max-val">$0.00</span>
+                  <span class="max-date-sep">|</span>
+                  <span id="stat-sold-max-date" class="max-date">—</span>
+                </div>
+              </div>
+              <span id="stat-sold-max-name" class="max-name-lbl">No skins</span>
             </div>
-            <div class="cat-row">
-              <span class="cat-label">⚡ 15m Seller</span>
-              <span id="stat-declined-cat-fast" class="cat-val">0 (0.0%)</span>
+            <div class="category-breakdown">
+              <div class="cat-row">
+                <span class="cat-label">🏪 Market Sells</span>
+                <span id="stat-sold-cat-market" class="cat-val">0 (0.0%)</span>
+              </div>
+              <div class="cat-row">
+                <span class="cat-label">⚡ Instant Sells</span>
+                <span id="stat-sold-cat-instant" class="cat-val">0 (0.0%)</span>
+              </div>
+              <div class="cat-row">
+                <span class="cat-label">🛡️ Protected Holds</span>
+                <span id="stat-sold-cat-protected" class="cat-val"
+                  >0 (0.0%)</span
+                >
+              </div>
             </div>
-            <div class="cat-row">
-              <span class="cat-label">👤 Regular Player</span>
-              <span id="stat-declined-cat-player" class="cat-val">0 (0.0%)</span>
+          </div>
+
+          <!-- Declined Card -->
+          <div class="stat-card card-declined glass-panel">
+            <div class="card-glow"></div>
+            <div class="card-header">
+              <span class="pill-label pill-declined">Declined Buys</span>
+              <span class="card-icon">❌</span>
+            </div>
+            <div class="card-body">
+              <h3 id="stat-declined-value" class="stat-main">$0.00</h3>
+              <div class="stat-subtitle-row">
+                <span class="highlight"
+                  ><span id="stat-declined-skins">0</span> skins</span
+                >
+                (<span id="stat-declined-pct">0.00%</span>) /
+                <span id="stat-declined-txs">0</span> txs
+                <span class="stat-bullet">•</span>
+                <span
+                  >Avg:
+                  <span id="stat-declined-avg" class="highlight"
+                    >$0.00</span
+                  ></span
+                >
+              </div>
+            </div>
+            <div class="card-max-deal">
+              <div class="max-deal-header">
+                <span class="sub-label">🏆 Highest Price Deal</span>
+                <div class="max-deal-meta">
+                  <span id="stat-declined-max" class="max-val">$0.00</span>
+                  <span class="max-date-sep">|</span>
+                  <span id="stat-declined-max-date" class="max-date">—</span>
+                </div>
+              </div>
+              <span id="stat-declined-max-name" class="max-name-lbl"
+                >No skins</span
+              >
+            </div>
+            <div class="category-breakdown">
+              <div class="cat-row">
+                <span class="cat-label">🤖 CSMoney Bot</span>
+                <span id="stat-declined-cat-bot" class="cat-val">0 (0.0%)</span>
+              </div>
+              <div class="cat-row">
+                <span class="cat-label">⚡ 15m Seller</span>
+                <span id="stat-declined-cat-fast" class="cat-val"
+                  >0 (0.0%)</span
+                >
+              </div>
+              <div class="cat-row">
+                <span class="cat-label">👤 Regular Player</span>
+                <span id="stat-declined-cat-player" class="cat-val"
+                  >0 (0.0%)</span
+                >
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Summary & Ratio Section -->
-      <section class="summary-section glass-panel">
-        <div class="summary-header">
-          <h3>Flow & Buy-to-Decline Analytics</h3>
-        </div>
-
-        <div class="summary-grid">
-          <div class="summary-item">
-            <span class="summary-lbl">Net Flow (Sold - Accepted)</span>
-            <span id="analytics-net-flow" class="summary-val">$0.00</span>
-            <span class="summary-desc">Net profit / cash movement inside market</span>
+        <!-- Summary & Ratio Section -->
+        <section class="summary-section glass-panel">
+          <div class="summary-header">
+            <h3>Flow & Buy-to-Decline Analytics</h3>
           </div>
 
-          <div class="summary-item">
-            <span class="summary-lbl">Total Volume Transacted</span>
-            <span id="analytics-total-volume" class="summary-val">$0.00</span>
-            <span class="summary-desc">Combined value of all accepted, sold, and declined deals</span>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span class="summary-lbl">Net Flow (Sold - Accepted)</span>
+              <span id="analytics-net-flow" class="summary-val">$0.00</span>
+              <span class="summary-desc"
+                >Net profit / cash movement inside market</span
+              >
+            </div>
+
+            <div class="summary-item">
+              <span class="summary-lbl">Total Volume Transacted</span>
+              <span id="analytics-total-volume" class="summary-val">$0.00</span>
+              <span class="summary-desc"
+                >Combined value of all accepted, sold, and declined deals</span
+              >
+            </div>
+
+            <div class="summary-item">
+              <span class="summary-lbl">Total Skins Processed</span>
+              <span id="analytics-total-skins" class="summary-val">0</span>
+              <span class="summary-desc"
+                >Total skin count across all transactions</span
+              >
+            </div>
           </div>
 
-          <div class="summary-item">
-            <span class="summary-lbl">Total Skins Processed</span>
-            <span id="analytics-total-skins" class="summary-val">0</span>
-            <span class="summary-desc">Total skin count across all transactions</span>
+          <div class="ratio-bar-section">
+            <div class="ratio-labels">
+              <span
+                >Accepted Buy Skins (<span id="ratio-accepted-pct">0.0%</span
+                >)</span
+              >
+              <span
+                >Declined Buy Skins (<span id="ratio-declined-pct">0.0%</span
+                >)</span
+              >
+            </div>
+            <div class="ratio-progress-bar">
+              <div
+                id="ratio-fill-accepted"
+                class="ratio-fill ratio-accepted-fill"
+                style="width: 50%"
+              ></div>
+              <div
+                id="ratio-fill-declined"
+                class="ratio-fill ratio-declined-fill"
+                style="width: 50%"
+              ></div>
+            </div>
+            <p class="ratio-footnote">
+              Ratio represents the percentage of buy requests that succeeded vs
+              those that were declined.
+            </p>
           </div>
-        </div>
+        </section>
+      </main>
+    </div>
 
-        <div class="ratio-bar-section">
-          <div class="ratio-labels">
-            <span>Accepted Buy Skins (<span id="ratio-accepted-pct">0.0%</span>)</span>
-            <span>Declined Buy Skins (<span id="ratio-declined-pct">0.0%</span>)</span>
-          </div>
-          <div class="ratio-progress-bar">
-            <div id="ratio-fill-accepted" class="ratio-fill ratio-accepted-fill" style="width: 50%"></div>
-            <div id="ratio-fill-declined" class="ratio-fill ratio-declined-fill" style="width: 50%"></div>
-          </div>
-          <p class="ratio-footnote">Ratio represents the percentage of buy requests that succeeded vs those that were
-            declined.</p>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <script src="js/dashboard.js"></script>
-</body>
-
+    <script src="js/dashboard.js"></script>
+  </body>
 </html>

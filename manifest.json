@@ -2,15 +2,9 @@
   "manifest_version": 3,
   "name": "CSMoney Market Stats",
   "version": "1.0.0",
-  "description": "Calculates, caches and displays detailed market statistics for CSMoney (accepted, sold, and declined transactions).",
-  "permissions": [
-    "storage",
-    "unlimitedStorage",
-    "cookies"
-  ],
-  "host_permissions": [
-    "*://*.cs.money/*"
-  ],
+  "description": "Calculates, caches and displays statistics from CSMoney Market (accepted, sold, and declined transactions).",
+  "permissions": ["storage", "unlimitedStorage", "cookies"],
+  "host_permissions": ["*://*.cs.money/*"],
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
